@@ -1,0 +1,558 @@
+<!-- test -->
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abubakr Sattorov — Shaxsiy tashrifnoma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --bg-glow-1: rgba(37, 99, 235, 0.07);
+      --bg-glow-2: rgba(14, 165, 233, 0.07);
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --avatar-bg: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      --avatar-border: #ffffff;
+      --avatar-shadow: 0 0 0 1px rgba(37, 99, 235, 0.18), 0 10px 24px -10px rgba(37, 99, 235, 0.35);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-hover: rgba(37, 99, 235, 0.28);
+      --online: #10b981;
+      --shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.12), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+      --cta-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.65);
+      --cta-shadow-hover: 0 16px 30px -10px rgba(37, 99, 235, 0.78);
+      --radius-card: 24px;
+      --radius-item: 14px;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --bg-glow-1: rgba(59, 130, 246, 0.14);
+      --bg-glow-2: rgba(14, 165, 233, 0.12);
+      --surface: #111827;
+      --surface-subtle: #182235;
+      --surface-hover: #1f2b42;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --avatar-bg: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);
+      --avatar-border: #1e293b;
+      --avatar-shadow: 0 0 0 1px rgba(96, 165, 250, 0.28), 0 12px 26px -10px rgba(37, 99, 235, 0.45);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(96, 165, 250, 0.42);
+      --shadow: 0 24px 55px -18px rgba(0, 0, 0, 0.7), 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+      --cta-shadow: 0 10px 24px -10px rgba(59, 130, 246, 0.55);
+      --cta-shadow-hover: 0 16px 32px -10px rgba(59, 130, 246, 0.72);
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 18%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 84% 82%, var(--bg-glow-2), transparent 44%);
+      color: var(--text-primary);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 416px;
+      margin: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      padding: 36px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-sun {
+      display: block;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      border: 2px solid var(--avatar-border);
+      box-shadow: var(--avatar-shadow);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      overflow: hidden;
+      user-select: none;
+      transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-dot {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--online);
+      border: 3px solid var(--surface);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .bio {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 36ch;
+      margin-bottom: 26px;
+    }
+
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-item);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      text-align: left;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .link-item:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .link-item:focus-visible,
+    .cta-btn:focus-visible,
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .link-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .link-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .link-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .link-value {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .link-item:hover .link-arrow {
+      color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 20px;
+      border-radius: var(--radius-item);
+      background: linear-gradient(135deg, var(--accent) 0%, #0ea5e9 100%);
+      color: #ffffff;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--cta-shadow);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    }
+
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+      transform: translateX(-110%);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: var(--cta-shadow-hover);
+      filter: brightness(1.05);
+    }
+
+    .cta-btn:hover::after {
+      transform: translateX(110%);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0) scale(0.995);
+    }
+
+    .cta-btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cta-btn:hover svg {
+      transform: translateX(2px) scale(1.06);
+    }
+
+    @media (max-width: 440px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .card {
+        padding: 30px 20px 22px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 1.35rem;
+      }
+
+      .bio {
+        font-size: 0.875rem;
+      }
+
+      .theme-toggle {
+        top: 14px;
+        right: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      body,
+      .card,
+      .avatar,
+      .theme-toggle,
+      .link-item,
+      .link-arrow,
+      .cta-btn,
+      .cta-btn::after,
+      .cta-btn svg {
+        transition: none;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tashrifnoma-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <main class="card">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tungi rejimga o‘tish" aria-pressed="false"
+      title="Tungi rejimga o‘tish">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </svg>
+    </button>
+    <div class="avatar-wrap">
+      <div class="avatar" aria-label="Profil rasmi uchun joy">
+        <!-- Rasm qo'yish uchun pastdagi AS matnini <img src="avatar.jpg" alt="Abubakr Sattorov"> bilan almashtiring -->
+        <span>AS</span>
+      </div>
+      <span class="status-dot" title="Aloqada"></span>
+    </div>
+
+    <span class="badge">Vibe Coder &amp; Web Dasturchi</span>
+    <h1>Abubakr Sattorov</h1>
+    <p class="bio">
+      Veb-ilovalar va AI SaaS mahsulotlar yarataman. G‘oyalarni tezkor raqamli yechimlarga aylantiraman.
+    </p>
+
+    <nav class="links" aria-label="Aloqa havolalari">
+      <a class="link-item" href="tel:+998901234567">
+        <span class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </span>
+        <span class="link-meta">
+          <span class="link-label">Telefon</span>
+          <span class="link-value">+998 90 123 45 67</span>
+        </span>
+        <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </a>
+
+      <a class="link-item" href="https://t.me/abubakr_dev" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+        </span>
+        <span class="link-meta">
+          <span class="link-label">Telegram</span>
+          <span class="link-value">@abubakr_dev</span>
+        </span>
+        <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </a>
+
+      <a class="link-item" href="https://github.com/abubakr" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path
+              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+        </span>
+        <span class="link-meta">
+          <span class="link-label">GitHub</span>
+          <span class="link-value">github.com/abubakr</span>
+        </span>
+        <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </a>
+    </nav>
+
+    <a class="cta-btn" href="mailto:sattorov.abubakr.011@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <rect width="20" height="16" x="2" y="4" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </svg>
+      Bog‘lanish
+    </a>
+  </main>
+  <script>
+    (function () {
+      var toggle = document.getElementById('themeToggle');
+      var root = document.documentElement;
+
+      function syncButton(isDark) {
+        var label = isDark ? 'Kunduzgi rejimga o‘tish' : 'Tungi rejimga o‘tish';
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+      }
+
+      syncButton(root.getAttribute('data-theme') === 'dark');
+
+      toggle.addEventListener('click', function () {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        var next = isDark ? 'light' : 'dark';
+        if (next === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+        } else {
+          root.removeAttribute('data-theme');
+        }
+        syncButton(next === 'dark');
+        try {
+          localStorage.setItem('tashrifnoma-theme', next);
+        } catch (e) { }
+      });
+    })();
+  </script>
+</body>
+
+</html>
